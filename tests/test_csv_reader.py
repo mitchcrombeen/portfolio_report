@@ -85,3 +85,20 @@ def test_csv_reader_gives_valueerror_if_columns_missing(tmp_path):
             writer.writerows(stocks)
 
         csv_reader(mypath)
+
+def test_csv_reader_raises_valueerror_given_no_data(tmp_path):
+    """Given a csv with headers only, csv_reader raises a value error"""
+
+    error_message = 'Input csv must contain at least one holding entry'
+    with pytest.raises(ValueError,match=error_message):
+
+        # make a path for the tester to generate a csv in
+        mypath = tmp_path / "stocks.csv"
+
+        # write the csv to be used as an input
+        with open(mypath, 'w', newline='') as file:
+            writer = csv.DictWriter(file, ['symbol', 'units','cost'])
+            writer.writeheader()
+
+        csv_reader(mypath)
+
