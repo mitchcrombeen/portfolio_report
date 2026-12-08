@@ -1,0 +1,33 @@
+"""tests the get_market_data function"""
+from portfolio_report.market_data import get_market_data
+
+
+def test_get_market_data_retrieves_latest_price(requests_mock):
+    """
+    Given a valid symbol and API key, get_market_data
+    returns the latest price as a float
+    """
+
+    # define a mock output dictionary
+    alpha_output_googl = {
+            "Global Quote": {
+                "01. symbol": "GOOGL",
+                "02. open": "290.0000",
+                "03. high": "302.9135",
+                "04. low": "270.4076",
+                "05. price": "284.5500",
+                "06. volume": "29859326",
+                "07. latest trading day": "2026-12-08",
+                "08. previous close": "287.7500",
+                "09. change": "-3.2000",
+                "10. change percent": "-1.1121%"
+                            }
+                        }
+
+    # setup the mock request
+    url = ('https://www.alphavantage.co/query?function=GLOBAL_QUOTE'
+           '&symbol=GOOGL&apikey=testkey')
+    requests_mock.get(url, json=alpha_output_googl)
+
+    # call get_market_data on the mocked request and check value
+    assert get_market_data('GOOGL', 'testkey') == 284.5500
