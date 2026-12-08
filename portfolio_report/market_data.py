@@ -1,5 +1,30 @@
-"""Given a stock holding symbol and an API key, retrieves the latest price for that
-holding and returns it as a float"""
+"""
+Given a stock holding symbol and an API key,
+retrieves the latest price for that
+holding and returns it as a float
+"""
 
-def get_market_data(symbol,API_key):
-    pass
+import requests
+
+
+def get_market_data(symbol, API_key):
+    """
+    Given a stock holding symbol and an API key as text, retrieves the
+    latest price for that holding from alpha vantage and returns it as
+    a float
+    """
+
+    # prepare the request url and parameters
+    alpha_url = 'https://www.alphavantage.co/query'
+    parameters = {
+        'function': 'GLOBAL_QUOTE', 'symbol': symbol, 'apikey': API_key
+    }
+
+    # retrieve the data and convert to a dictionary
+    response = requests.get(alpha_url, params=parameters)
+    stock_data = response.json()
+
+    # index into the data to get the price
+    latest_price = float(stock_data['Global Quote']['05. price'])
+
+    return latest_price
