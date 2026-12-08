@@ -11,7 +11,11 @@ def csv_reader(input_csv):
 
     #read the file
     with open(input_csv, newline='') as file:
-        data = csv.DictReader(file)
+        data = list(csv.DictReader(file))
+
+        #check for at least one populated row
+        if not data:
+            raise ValueError('Input csv must contain at least one holding entry')
 
         #parse through each row
         for row in data:
