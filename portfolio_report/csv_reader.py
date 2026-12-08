@@ -4,7 +4,7 @@ import csv
 
 def csv_reader(input_csv):
     """
-    accepts a csv containing headers symbol, units, and cost and returns as an ordered dict
+    accepts a csv containing headers symbol, units, and cost and returns as a list of dictionaries
     """
     data_list = []
     headings_to_keep = ['symbol', 'units', 'cost']
@@ -19,6 +19,12 @@ def csv_reader(input_csv):
 
             # rewrite the row, keeping only the desired headings
             for heading in headings_to_keep:
+
+                #check the source data contains the heading
+                if heading not in row:
+                    raise ValueError('Input csv must contain symbol, units, and cost columns')
+
+                #add the data to the parsed row
                 parsed_row[heading] = row[heading]
 
             #add the parsed row to the output
