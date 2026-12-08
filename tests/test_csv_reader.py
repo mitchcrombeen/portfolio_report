@@ -1,6 +1,9 @@
 """tests functions required for reading the input csv"""
 
 import csv
+
+import pytest
+
 from portfolio_report.csv_reader import csv_reader
 
 def test_csv_reader_outputs_list_of_dictionaries(tmp_path):
@@ -58,3 +61,27 @@ def test_csv_reader_finds_columns_given_extra(tmp_path):
     ]
 
     assert output == expected_result
+
+def test_csv_reader_gives_valueerror_if_columns_missing(tmp_path):
+    """Given an input csv without a symbol, units, or cost column, raises a value error"""
+
+    error_message = 'Input csv must contain symbol, units, and cost columns'
+    with pytest.raises(ValueError,match=error_message):
+
+        # generate data to be saved as a csv
+        stocks = [
+            {'symbol': 'AAPL', 'units': '10'},
+            {'symbol': 'MSFT', 'units': '5'},
+            {'symbol': 'GOOGL', 'units': '8'}
+        ]
+
+        # make a path for the tester to generate a csv in
+        mypath = tmp_path / "stocks.csv"
+
+        # write the csv to be used as an input
+        with open(mypath, 'w', newline='') as file:
+            writer = csv.DictWriter(file, ['symbol', 'units'])
+            writer.writeheader()
+            writer.writerows(stocks)
+
+        csv_reader(mypath)
