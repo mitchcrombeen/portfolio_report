@@ -43,4 +43,16 @@ def string_converter(data):
     floats and rounds them to 2 decimal places
     """
 
-    pass
+    # iterate through the data
+    for row in data:
+
+        #store the strings as rounded numbers
+        units_number = float(row['units'])
+        cost_number = float(row['cost'])
+
+
+        # updated the dataset
+        row['units'] = units_number
+        row['cost'] = cost_number
+
+    return data
