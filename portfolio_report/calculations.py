@@ -11,3 +11,6 @@ def calculate_market_value(units, latest_price):
 
     market_value = units * latest_price
     return market_value
+
+def gain_loss(market_value, book_value):
+    pass
