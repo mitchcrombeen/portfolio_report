@@ -223,7 +223,7 @@ def test_generate_report():
             'units': 8,
             'cost': 140.00,
             'latest_price': 284.56,
-            'book_value': 1750.00,
+            'book_value': 1120.00,
             'market_value': 2276.48,
             'gain_loss': 1156.48,
             'change': 1.0326
