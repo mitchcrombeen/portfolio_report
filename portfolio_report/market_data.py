@@ -24,6 +24,11 @@ def get_market_data(symbol, API_key):
     response = requests.get(alpha_url, params=parameters)
     stock_data = response.json()
 
+    # check the data contains a price value
+    if not '05. price' in stock_data['Global Quote'].keys():
+        print(f'WARNING: No price was found for {symbol} holding')
+        return None
+
     # index into the data to get the price
     latest_price = float(stock_data['Global Quote']['05. price'])
 

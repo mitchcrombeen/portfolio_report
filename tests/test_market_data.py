@@ -53,4 +53,4 @@ def test_get_market_data_warns_and_returns_None_for_invalid_symbol(capsys, reque
     captured = capsys.readouterr()
 
     assert output is None
-    assert captured == 'WARNING: No price was found for GOOGLYWOOOGLY holding'
+    assert captured.out == 'WARNING: No price was found for GOOGLYWOOGLY holding\n'
