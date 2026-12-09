@@ -54,3 +54,22 @@ def test_get_market_data_warns_and_returns_None_for_invalid_symbol(capsys, reque
 
     assert output is None
     assert captured.out == 'WARNING: No price was found for GOOGLYWOOGLY holding\n'
+
+def test_get_market_data_handles_non_200_status_codes(requests_mock, capsys):
+    """
+    If an api responds with a status code other than 200,
+    get_market_data should return None and print a warning
+    """
+
+    # setup the mock request
+    url = ('https://www.alphavantage.co/query?function=GLOBAL_QUOTE'
+           '&symbol=GOOGL&apikey=testkey')
+    requests_mock.get(url, status_code=429)
+
+    # store the function output and capture any text
+    output = get_market_data('GOOGL','testkey')
+    captured = capsys.readouterr()
+
+    assert output is None
+    errormessage = 'WARNING: GOOGL Data retrieval failed: status code 429\n'
+    assert captured.out == errormessage
