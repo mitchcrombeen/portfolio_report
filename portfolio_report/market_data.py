@@ -20,8 +20,16 @@ def get_market_data(symbol, API_key):
         'function': 'GLOBAL_QUOTE', 'symbol': symbol, 'apikey': API_key
     }
 
-    # retrieve the data and convert to a dictionary
+    # retrieve the data
     response = requests.get(alpha_url, params=parameters)
+
+    # check for a successful status code
+    status = response.status_code
+    if not status == 200:
+        print(f'WARNING: {symbol} Data retrieval failed: status code {status}')
+        return None
+
+    # convert the response to a dictionary
     stock_data = response.json()
 
     # check the data contains a price value
