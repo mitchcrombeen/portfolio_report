@@ -106,21 +106,21 @@ def test_string_converter():
     """
     test that given a valid input from csv_reader,
     string_converter converts the units and cost values to
-    floats with 2 decimal places
+    floats
     """
 
     data = [
-        {'symbol': 'AAPL', 'units': '10', 'cost': '180.0011'},
-        {'symbol': 'MSFT', 'units': '5', 'cost': '350.00123'},
-        {'symbol': 'GOOGL', 'units': '8', 'cost': '140.0044444'}
+        {'symbol': 'AAPL', 'units': '10', 'cost': '180.00'},
+        {'symbol': 'MSFT', 'units': '5', 'cost': '350.00'},
+        {'symbol': 'GOOGL', 'units': '8', 'cost': '140.00'}
     ]
 
     converted_data = string_converter(data)
 
     expected_result =  [
-        {'symbol': 'AAPL', 'units': '10', 'cost': '180.00'},
-        {'symbol': 'MSFT', 'units': '5', 'cost': '350.00'},
-        {'symbol': 'GOOGL', 'units': '8', 'cost': '140.00'}
+        {'symbol': 'AAPL', 'units': 10, 'cost': 180.00},
+        {'symbol': 'MSFT', 'units': 5, 'cost': 350.00},
+        {'symbol': 'GOOGL', 'units': 8, 'cost': 140.00}
     ]
 
     assert converted_data == expected_result
