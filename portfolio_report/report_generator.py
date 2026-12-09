@@ -10,6 +10,7 @@ from portfolio_report.calculations import (
     gain_loss,
     percent_change
 )
+import time
 
 
 def append_latest_prices(data, apikey):
@@ -32,6 +33,8 @@ def append_latest_prices(data, apikey):
         if latest_price:
             row['latest_price'] = round(latest_price,2)
             priced_data.append(row)
+
+        time.sleep(1)
 
     return priced_data
 
