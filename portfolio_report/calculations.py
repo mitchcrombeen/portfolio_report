@@ -22,5 +22,10 @@ def gain_loss(market_value, book_value):
     return gainloss
 
 def percent_change(gainorloss, bookvalue):
-    pass
+    """
+    Calculates the percent change given
+    the book value and gain or loss
+    """
 
+    percentage = gainorloss/bookvalue
+    return percentage
