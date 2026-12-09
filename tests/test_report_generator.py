@@ -1,7 +1,10 @@
 """test functions in report_generator module"""
 
 
-from portfolio_report.report_generator import append_latest_prices
+from portfolio_report.report_generator import (
+    append_latest_prices,
+    generate_report
+)
 
 
 def test_append_latest_prices(requests_mock):
@@ -175,3 +178,56 @@ def test_append_latest_prices_rounds_two_decimals(requests_mock):
     ]
 
     assert appended_data == expected_result
+
+def test_generate_report():
+    """
+    Test that given a valid dataset with
+    latest prices appended, generate_report
+    outputs a list of dictionaries, one
+    list per holding, and dict keys symbol,
+    cost, latest price, book value, market
+    value, gain/loss, percent change
+    """
+
+    example_data = [
+        {'symbol': 'AAPL', 'units': 10, 'cost': 180.00, 'latest_price': 204.29},
+        {'symbol': 'MSFT', 'units': 5, 'cost': 350.00, 'latest_price': 999.99},
+        {'symbol': 'GOOGL', 'units': 8, 'cost': 140.00, 'latest_price': 284.56}
+    ]
+
+    output = generate_report(example_data)
+
+    expected_result = [
+        {
+            'symbol': 'AAPL',
+            'units': 10,
+            'cost': 180.00,
+            'latest_price': 204.29,
+            'book_value': 1800.00,
+            'market_value': 2042.90,
+            'gain_loss': 242.90,
+            'change': 0.1349
+        },
+        {
+            'symbol': 'MSFT',
+            'units': 5,
+            'cost': 350.00,
+            'latest_price': 999.99,
+            'book_value': 1750.00,
+            'market_value': 4999.95,
+            'gain_loss': 3249.95,
+            'change': 1.8571
+        },
+        {
+            'symbol': 'GOOGL',
+            'units': 8,
+            'cost': 140.00,
+            'latest_price': 284.56,
+            'book_value': 1750.00,
+            'market_value': 2276.48,
+            'gain_loss': 1156.48,
+            'change': 1.0326
+        }
+    ]
+
+    assert output == expected_result

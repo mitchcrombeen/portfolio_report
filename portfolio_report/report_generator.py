@@ -27,3 +27,14 @@ def append_latest_prices(data, apikey):
             continue
 
     return data
+
+def generate_report(data):
+    """
+    Given a valid dataset, generates a
+    report in the format of a list of dictionaries,
+    one list per holding, and dict keys symbol,
+    cost, latest price, book value, market
+    value, gain/loss, percent change
+    """
+
+    pass
