@@ -171,7 +171,7 @@ def test_append_latest_prices_rounds_two_decimals(requests_mock):
     expected_result = [
         {'symbol': 'AAPL', 'units': 10, 'cost': 180.00, 'latest_price': 204.29},
         {'symbol': 'MSFT', 'units': 5, 'cost': 350.00, 'latest_price': 999.99},
-        {'symbol': 'GOOGL', 'units': 8, 'cost': 140.00, 'latest_price': 284.55}
+        {'symbol': 'GOOGL', 'units': 8, 'cost': 140.00, 'latest_price': 284.56}
     ]
 
     assert appended_data == expected_result

@@ -22,7 +22,7 @@ def append_latest_prices(data, apikey):
 
         # add the price to the dictionary, skip if no value returned
         if latest_price:
-            row['latest_price'] = latest_price
+            row['latest_price'] = round(latest_price,2)
         else:
             continue
 
