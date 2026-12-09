@@ -62,3 +62,58 @@ def test_append_latest_prices(requests_mock):
     ]
 
     assert appended_data == expected_result
+
+def test_append_latest_prices_ignores_invalid_symbols(requests_mock):
+    """
+    If append_latest_prices is given a dataset containing invalid symbols,
+    they are skipped and the process continues
+    """
+
+    # generate dataset
+    holdings = [
+        {'symbol': 'AAPLTYPEDINCORRECT', 'units': 10, 'cost': 180.00},
+        {'symbol': 'MSFT', 'units': 5, 'cost': 350.00},
+        {'symbol': 'GOOGL', 'units': 8, 'cost': 140.00}
+    ]
+
+    # setup one mock dictionary return per holding
+    alpha_output_aapl = {
+            "Global Quote": {}
+                        }
+
+    alpha_output_msft = {
+            "Global Quote": {
+                "01. symbol": "MSFT",
+                "05. price": "999.99",
+                            }
+                        }
+
+    alpha_output_googl = {
+            "Global Quote": {
+                "01. symbol": "GOOGL",
+                "05. price": "284.55",
+                            }
+                        }
+
+    # setup one mock request per holding
+    urlaapl = ('https://www.alphavantage.co/query?function=GLOBAL_QUOTE'
+               '&symbol=AAPLTYPEDINCORRECT&apikey=testkey')
+    requests_mock.get(urlaapl, json=alpha_output_aapl)
+
+    urlmsft = ('https://www.alphavantage.co/query?function=GLOBAL_QUOTE'
+               '&symbol=MSFT&apikey=testkey')
+    requests_mock.get(urlmsft, json=alpha_output_msft)
+
+    urlgoogl = ('https://www.alphavantage.co/query?function=GLOBAL_QUOTE'
+                '&symbol=GOOGL&apikey=testkey')
+    requests_mock.get(urlgoogl, json=alpha_output_googl)
+
+    appended_data = append_latest_prices(holdings, 'testkey')
+
+    expected_result = [
+        {'symbol': 'AAPLTYPEDINCORRECT', 'units': 10, 'cost': 180.00},
+        {'symbol': 'MSFT', 'units': 5, 'cost': 350.00, 'latest_price': 999.99},
+        {'symbol': 'GOOGL', 'units': 8, 'cost': 140.00, 'latest_price': 284.55}
+    ]
+
+    assert appended_data == expected_result
