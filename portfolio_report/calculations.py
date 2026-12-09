@@ -13,4 +13,11 @@ def calculate_market_value(units, latest_price):
     return market_value
 
 def gain_loss(market_value, book_value):
-    pass
+    """
+    Calculates the gain or loss given
+    the market value and book value
+    """
+
+    gainloss = market_value - book_value
+    return gainloss
+
