@@ -31,3 +31,26 @@ def test_get_market_data_retrieves_latest_price(requests_mock):
 
     # call get_market_data on the mocked request and check value
     assert get_market_data('GOOGL', 'testkey') == 284.5500
+
+def test_get_market_data_warns_and_returns_None_for_invalid_symbol(capsys, requests_mock):
+    """
+    Given a symbol that cannot be found or that does not
+    contain a stock price, warn the user and return None
+    """
+
+    # make an empty response, returned by alpha vantage if symbol is not found
+    alpha_output_empty= {
+            "Global Quote": {}
+                        }
+
+    # setup the mock request
+    url = ('https://www.alphavantage.co/query?function=GLOBAL_QUOTE'
+           '&symbol=GOOGLYWOOGLY&apikey=testkey')
+    requests_mock.get(url, json=alpha_output_empty)
+
+    # store the function output and capture any text
+    output = get_market_data('GOOGLYWOOGLY','testkey')
+    captured = capsys.readouterr()
+
+    assert output is None
+    assert captured == 'WARNING: No price was found for GOOGLYWOOOGLY holding'
