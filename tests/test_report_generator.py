@@ -1,0 +1,64 @@
+"""test functions in report_generator module"""
+
+
+from portfolio_report.report_generator import append_latest_prices
+
+
+def test_append_latest_prices(requests_mock):
+    """
+    Test that adds the key 'latest price'
+    and the correct value to each
+    row of a valid dataset
+    """
+
+    # generate dataset
+    holdings = [
+        {'symbol': 'AAPL', 'units': 10, 'cost': 180.00},
+        {'symbol': 'MSFT', 'units': 5, 'cost': 350.00},
+        {'symbol': 'GOOGL', 'units': 8, 'cost': 140.00}
+    ]
+
+    # setup one mock dictionary return per holding
+    alpha_output_aapl = {
+            "Global Quote": {
+                "01. symbol": "AAPL",
+                "05. price": "204.29",
+                            }
+                        }
+
+    alpha_output_msft = {
+            "Global Quote": {
+                "01. symbol": "MSFT",
+                "05. price": "999.99",
+                            }
+                        }
+
+    alpha_output_googl = {
+            "Global Quote": {
+                "01. symbol": "GOOGL",
+                "05. price": "284.55",
+                            }
+                        }
+
+    # setup one mock request per holding
+    urlaapl = ('https://www.alphavantage.co/query?function=GLOBAL_QUOTE'
+               '&symbol=AAPL&apikey=testkey')
+    requests_mock.get(urlaapl, json=alpha_output_aapl)
+
+    urlmsft = ('https://www.alphavantage.co/query?function=GLOBAL_QUOTE'
+               '&symbol=MSFT&apikey=testkey')
+    requests_mock.get(urlmsft, json=alpha_output_msft)
+
+    urlgoogl = ('https://www.alphavantage.co/query?function=GLOBAL_QUOTE'
+                '&symbol=GOOGL&apikey=testkey')
+    requests_mock.get(urlgoogl, json=alpha_output_googl)
+
+    appended_data = append_latest_prices(holdings, 'testkey')
+
+    expected_result = [
+        {'symbol': 'AAPL', 'units': 10, 'cost': 180.00, 'latest_price': 204.29},
+        {'symbol': 'MSFT', 'units': 5, 'cost': 350.00, 'latest_price': 999.99},
+        {'symbol': 'GOOGL', 'units': 8, 'cost': 140.00, 'latest_price': 284.55}
+    ]
+
+    assert appended_data == expected_result
