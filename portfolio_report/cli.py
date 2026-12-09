@@ -4,6 +4,20 @@ allowing the project to be run from the
 command line
 """
 
-def get_args(list_of_args):
+
+import argparse
+
+
+def get_args(args=None):
     """parses the arguments from the command line"""
-    pass
+
+    # define help text to save space
+    source_h = 'path to the input csv'
+    target_h = 'path for the output csv'
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source", help=source_h, required=True)
+    parser.add_argument('--target', help=target_h, required=True)
+    args = parser.parse_args(args)
+
+    return args
