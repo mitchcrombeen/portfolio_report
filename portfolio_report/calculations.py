@@ -21,3 +21,6 @@ def gain_loss(market_value, book_value):
     gainloss = market_value - book_value
     return gainloss
 
+def percent_change(gainorloss, bookvalue):
+    pass
+

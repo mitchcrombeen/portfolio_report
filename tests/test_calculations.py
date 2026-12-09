@@ -1,7 +1,12 @@
 """test the calculations functions"""
 import pytest
 
-from portfolio_report.calculations import calculate_book_value, calculate_market_value, gain_loss
+from portfolio_report.calculations import (
+    calculate_book_value,
+    calculate_market_value,
+    gain_loss,
+    percent_change
+)
 
 def test_calculate_book_value():
     """
@@ -29,3 +34,11 @@ def test_gain_loss():
 
     output = gain_loss(1000, 500)
     assert output == pytest.approx(500)
+
+def test_percent_change():
+    """
+    Given a gain of 100 and a book value of 500, test percent_change returns 0.2
+    """
+
+    percentage = percent_change(100, 500)
+    assert percentage == pytest.approx(0.2)
