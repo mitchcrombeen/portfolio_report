@@ -33,7 +33,8 @@ def get_market_data(symbol, API_key):
     stock_data = response.json()
 
     # check the data contains a price value
-    if not '05. price' in stock_data['Global Quote'].keys():
+    quote = stock_data.get('Global Quote', {})
+    if '05. price' not in quote:
         print(f'WARNING: No price was found for {symbol} holding')
         return None
 
