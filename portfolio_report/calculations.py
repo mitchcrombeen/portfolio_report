@@ -5,3 +5,6 @@ def calculate_book_value(units, cost):
 
     book_value = units * cost
     return book_value
+
+def calculate_market_value(units, latest_price):
+    pass
