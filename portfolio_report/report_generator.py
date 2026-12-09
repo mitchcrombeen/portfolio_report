@@ -20,7 +20,10 @@ def append_latest_prices(data, apikey):
         symbol = row['symbol']
         latest_price = get_market_data(symbol, apikey)
 
-        # add the price to the dictionary
-        row['latest_price'] = latest_price
+        # add the price to the dictionary, skip if no value returned
+        if latest_price:
+            row['latest_price'] = latest_price
+        else:
+            continue
 
     return data
