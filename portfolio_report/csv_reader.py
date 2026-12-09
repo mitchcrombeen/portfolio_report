@@ -35,3 +35,12 @@ def csv_reader(input_csv):
             data_list.append(parsed_row)
 
     return data_list
+
+def string_converter(data):
+    """
+    takes a dataset ouput from csv_reader,
+    converts the units and cost values to
+    floats and rounds them to 2 decimal places
+    """
+
+    pass

@@ -4,7 +4,7 @@ import csv
 
 import pytest
 
-from portfolio_report.csv_reader import csv_reader
+from portfolio_report.csv_reader import csv_reader, string_converter
 
 def test_csv_reader_outputs_list_of_dictionaries(tmp_path):
     """
@@ -102,3 +102,25 @@ def test_csv_reader_raises_valueerror_given_no_data(tmp_path):
 
         csv_reader(mypath)
 
+def test_string_converter():
+    """
+    test that given a valid input from csv_reader,
+    string_converter converts the units and cost values to
+    floats with 2 decimal places
+    """
+
+    data = [
+        {'symbol': 'AAPL', 'units': '10', 'cost': '180.0011'},
+        {'symbol': 'MSFT', 'units': '5', 'cost': '350.00123'},
+        {'symbol': 'GOOGL', 'units': '8', 'cost': '140.0044444'}
+    ]
+
+    converted_data = string_converter(data)
+
+    expected_result =  [
+        {'symbol': 'AAPL', 'units': '10', 'cost': '180.00'},
+        {'symbol': 'MSFT', 'units': '5', 'cost': '350.00'},
+        {'symbol': 'GOOGL', 'units': '8', 'cost': '140.00'}
+    ]
+
+    assert converted_data == expected_result
