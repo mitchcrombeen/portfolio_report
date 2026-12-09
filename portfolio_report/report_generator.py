@@ -18,6 +18,9 @@ def append_latest_prices(data, apikey):
     adds the latest price for each holding
     """
 
+    #make new list so lines can be ommitted
+    priced_data = []
+
     # iterate through the dataset, one row per holding
     for row in data:
 
@@ -28,10 +31,9 @@ def append_latest_prices(data, apikey):
         # add the price to the dictionary, skip if no value returned
         if latest_price:
             row['latest_price'] = round(latest_price,2)
-        else:
-            continue
+            priced_data.append(row)
 
-    return data
+    return priced_data
 
 def generate_report(data):
     """

@@ -114,7 +114,6 @@ def test_append_latest_prices_ignores_invalid_symbols(requests_mock):
     appended_data = append_latest_prices(holdings, 'testkey')
 
     expected_result = [
-        {'symbol': 'AAPLTYPEDINCORRECT', 'units': 10, 'cost': 180.00},
         {'symbol': 'MSFT', 'units': 5, 'cost': 350.00, 'latest_price': 999.99},
         {'symbol': 'GOOGL', 'units': 8, 'cost': 140.00, 'latest_price': 284.55}
     ]
