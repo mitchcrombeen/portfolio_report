@@ -7,6 +7,8 @@ command line
 
 import argparse
 
+API_KEY_VARIABLE = 'ALPHAVANTAGE_API_KEY'
+
 
 def get_args(args=None):
     """parses the arguments from the command line"""
@@ -21,3 +23,12 @@ def get_args(args=None):
     args = parser.parse_args(args)
 
     return args
+
+def main(args=None):
+    """
+    Accepts a source csv path and an output csv path,
+    generates a report summarizing performance of the
+    stock holdings in the source csv.
+    """
+
+    pass
