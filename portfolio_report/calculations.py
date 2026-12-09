@@ -1,4 +1,7 @@
 """Contains functions used to calculate values from the raw data"""
 
 def calculate_book_value(units, cost):
-    pass
+    """Calculates the book value given units and cost"""
+
+    book_value = units * cost
+    return book_value
