@@ -46,7 +46,7 @@ def string_converter(data):
     # iterate through the data
     for row in data:
 
-        #store the strings as rounded numbers
+        #store the strings as numbers
         units_number = float(row['units'])
         cost_number = float(row['cost'])
 
