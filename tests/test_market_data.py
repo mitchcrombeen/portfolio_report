@@ -32,14 +32,16 @@ def test_get_market_data_retrieves_latest_price(requests_mock):
     # call get_market_data on the mocked request and check value
     assert get_market_data('GOOGL', 'testkey') == 284.5500
 
-def test_get_market_data_warns_and_returns_None_for_invalid_symbol(capsys, requests_mock):
+
+def test_get_market_data_warns_and_returns_None_for_invalid_symbol(
+        capsys, requests_mock):
     """
     Given a symbol that cannot be found or that does not
     contain a stock price, warn the user and return None
     """
 
     # make an empty response, returned by alpha vantage if symbol is not found
-    alpha_output_empty= {
+    alpha_output_empty = {
             "Global Quote": {}
                         }
 
@@ -49,11 +51,13 @@ def test_get_market_data_warns_and_returns_None_for_invalid_symbol(capsys, reque
     requests_mock.get(url, json=alpha_output_empty)
 
     # store the function output and capture any text
-    output = get_market_data('GOOGLYWOOGLY','testkey')
+    output = get_market_data('GOOGLYWOOGLY', 'testkey')
     captured = capsys.readouterr()
 
     assert output is None
-    assert captured.out == 'WARNING: No price was found for GOOGLYWOOGLY holding\n'
+    assert captured.out == ('WARNING: No price was'
+                            'found for GOOGLYWOOGLY holding\n')
+
 
 def test_get_market_data_handles_non_200_status_codes(requests_mock, capsys):
     """
@@ -67,21 +71,23 @@ def test_get_market_data_handles_non_200_status_codes(requests_mock, capsys):
     requests_mock.get(url, status_code=429)
 
     # store the function output and capture any text
-    output = get_market_data('GOOGL','testkey')
+    output = get_market_data('GOOGL', 'testkey')
     captured = capsys.readouterr()
 
     assert output is None
     errormessage = 'WARNING: GOOGL Data retrieval failed: status code 429\n'
     assert captured.out == errormessage
 
-def test_get_market_data_warns_and_returns_None_for_no_global_quote(capsys, requests_mock):
+
+def test_get_market_data_warns_and_returns_None_for_no_global_quote(
+        capsys, requests_mock):
     """
     Given a symbol that cannot be found or that does not
     contain a stock price, warn the user and return None
     """
 
     # make an empty response, returned by alpha vantage if symbol is not found
-    alpha_output_empty= {
+    alpha_output_empty = {
             'Information': 'rate limit nessage'
                         }
 
@@ -91,8 +97,9 @@ def test_get_market_data_warns_and_returns_None_for_no_global_quote(capsys, requ
     requests_mock.get(url, json=alpha_output_empty)
 
     # store the function output and capture any text
-    output = get_market_data('GOOGLYWOOGLY','testkey')
+    output = get_market_data('GOOGLYWOOGLY', 'testkey')
     captured = capsys.readouterr()
 
     assert output is None
-    assert captured.out == 'WARNING: No price was found for GOOGLYWOOGLY holding\n'
+    assert captured.out == ('WARNING: No price was'
+                            'found for GOOGLYWOOGLY holding\n')

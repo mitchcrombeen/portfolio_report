@@ -59,12 +59,22 @@ def test_append_latest_prices(requests_mock):
     appended_data = append_latest_prices(holdings, 'testkey')
 
     expected_result = [
-        {'symbol': 'AAPL', 'units': 10, 'cost': 180.00, 'latest_price': 204.29},
-        {'symbol': 'MSFT', 'units': 5, 'cost': 350.00, 'latest_price': 999.99},
-        {'symbol': 'GOOGL', 'units': 8, 'cost': 140.00, 'latest_price': 284.55}
+        {'symbol': 'AAPL',
+         'units': 10,
+         'cost': 180.00,
+         'latest_price': 204.29},
+        {'symbol': 'MSFT',
+         'units': 5,
+         'cost': 350.00,
+         'latest_price': 999.99},
+        {'symbol': 'GOOGL',
+         'units': 8,
+         'cost': 140.00,
+         'latest_price': 284.55}
     ]
 
     assert appended_data == expected_result
+
 
 def test_append_latest_prices_ignores_invalid_symbols(requests_mock):
     """
@@ -120,6 +130,7 @@ def test_append_latest_prices_ignores_invalid_symbols(requests_mock):
 
     assert appended_data == expected_result
 
+
 def test_append_latest_prices_rounds_two_decimals(requests_mock):
     """
     Given latest price values with more than 2 decimals, test that
@@ -171,12 +182,22 @@ def test_append_latest_prices_rounds_two_decimals(requests_mock):
     appended_data = append_latest_prices(holdings, 'testkey')
 
     expected_result = [
-        {'symbol': 'AAPL', 'units': 10, 'cost': 180.00, 'latest_price': 204.29},
-        {'symbol': 'MSFT', 'units': 5, 'cost': 350.00, 'latest_price': 999.99},
-        {'symbol': 'GOOGL', 'units': 8, 'cost': 140.00, 'latest_price': 284.56}
+        {'symbol': 'AAPL',
+         'units': 10,
+         'cost': 180.00,
+         'latest_price': 204.29},
+        {'symbol': 'MSFT',
+         'units': 5,
+         'cost': 350.00,
+         'latest_price': 999.99},
+        {'symbol': 'GOOGL',
+         'units': 8,
+         'cost': 140.00,
+         'latest_price': 284.56}
     ]
 
     assert appended_data == expected_result
+
 
 def test_generate_report():
     """
@@ -189,9 +210,18 @@ def test_generate_report():
     """
 
     example_data = [
-        {'symbol': 'AAPL', 'units': 10, 'cost': 180.00, 'latest_price': 204.29},
-        {'symbol': 'MSFT', 'units': 5, 'cost': 350.00, 'latest_price': 999.99},
-        {'symbol': 'GOOGL', 'units': 8, 'cost': 140.00, 'latest_price': 284.56}
+        {'symbol': 'AAPL',
+         'units': 10,
+         'cost': 180.00,
+         'latest_price': 204.29},
+        {'symbol': 'MSFT',
+         'units': 5,
+         'cost': 350.00,
+         'latest_price': 999.99},
+        {'symbol': 'GOOGL',
+         'units': 8,
+         'cost': 140.00,
+         'latest_price': 284.56}
     ]
 
     output = generate_report(example_data)

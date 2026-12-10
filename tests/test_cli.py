@@ -24,10 +24,10 @@ def test_get_args():
     assert args.target == 'report.csv'
 
 
-
 def test_main(tmp_path, requests_mock):
     """
-    Test main accepts a valid source csv and saves the expected report as a csv.
+    Test main accepts a valid source csv and
+    saves the expected report as a csv.
     """
 
     # make temp paths for testing csvs
@@ -95,6 +95,7 @@ def test_main(tmp_path, requests_mock):
 
     assert target.read_text().splitlines() == expected_output
 
+
 def test_main_failed_price_retrieval(tmp_path, requests_mock):
     """
     Test main omits holdings with failed price lookups
@@ -105,7 +106,7 @@ def test_main_failed_price_retrieval(tmp_path, requests_mock):
     source = tmp_path / 'portfolio.csv'
     target = tmp_path / 'report.csv'
 
-    #generate data to be saved as a csv
+    # generate data to be saved as a csv
     stocks = [
         {'symbol': 'AAPL', 'units': '10', 'cost': '180.00'},
         {'symbol': 'MSFT', 'units': '5', 'cost': '350.00'},
@@ -117,7 +118,6 @@ def test_main_failed_price_retrieval(tmp_path, requests_mock):
         writer = csv.DictWriter(file, ['symbol', 'units', 'cost'])
         writer.writeheader()
         writer.writerows(stocks)
-
 
     # setup one mock dictionary return per holding
     alpha_output_aapl = {
@@ -153,7 +153,6 @@ def test_main_failed_price_retrieval(tmp_path, requests_mock):
 
     with patch.dict(os.environ, {API_KEY_VARIABLE: 'testkey'}):
         main(['--source', str(source), '--target', str(target)])
-
 
     expected_output = [
         ('symbol,units,cost,latest_price,book_value,'

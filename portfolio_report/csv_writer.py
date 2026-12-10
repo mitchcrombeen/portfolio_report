@@ -32,13 +32,13 @@ def csv_writer(report, filename):
         writer = csv.DictWriter(file, headers)
         writer.writeheader()
 
-        #iterate through rows to apply formatting
+        # iterate through rows to apply formatting
         for row in report:
 
             # make a dictionary to add to
             formatted = {}
 
-            # format the value and use column to index. add values to the new dict
+            # format the value and use column to index. add values
             for column, spec in FORMATS.items():
                 formatted[column] = format(row[column], spec)
 

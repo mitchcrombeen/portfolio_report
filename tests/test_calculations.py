@@ -8,6 +8,7 @@ from portfolio_report.calculations import (
     percent_change
 )
 
+
 def test_calculate_book_value():
     """
     test calculate_book_value returns 500 given units=5 and cost=100
@@ -16,6 +17,7 @@ def test_calculate_book_value():
     BV = calculate_book_value(5, 100.00)
 
     assert BV == pytest.approx(500.00)
+
 
 def test_calculate_market_value():
     """
@@ -26,6 +28,7 @@ def test_calculate_market_value():
 
     assert MV == pytest.approx(1000.00)
 
+
 def test_gain_loss():
     """
     test gain_loss returns 500 given
@@ -35,9 +38,11 @@ def test_gain_loss():
     output = gain_loss(1000, 500)
     assert output == pytest.approx(500)
 
+
 def test_percent_change():
     """
-    Given a gain of 100 and a book value of 500, test percent_change returns 0.2
+    Given a gain of 100 and a book value
+    of 500, test percent_change returns 0.2
     """
 
     percentage = percent_change(100, 500)
