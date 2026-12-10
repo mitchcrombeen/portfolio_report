@@ -18,7 +18,7 @@ def csv_reader(input_csv):
 
         # check for at least one populated row
         if not data:
-            raise ValueError('Input csv must contain at'
+            raise ValueError('Input csv must contain at '
                              'least one holding entry')
 
         # parse through each row
@@ -30,7 +30,7 @@ def csv_reader(input_csv):
 
                 # check the source data contains the heading
                 if heading not in row:
-                    raise ValueError('Input csv must contain'
+                    raise ValueError('Input csv must contain '
                                      'symbol, units, and cost columns')
 
                 # add the data to the parsed row
